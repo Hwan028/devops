@@ -3,17 +3,34 @@ kind: Deployment
 metadata:
   name: guestbook
 spec:
-  replicas: 3                  # 수업 기본값 2 → 3으로 바꿈
+  replicas: 3
   selector:
     matchLabels:
-      app: guestbook           # 이 레이블이 붙은 Pod를 내가 관리한다
-  template:                    # Pod를 찍어낼 틀
+      app: guestbook
+  template:
     metadata:
       labels:
-        app: guestbook         # 찍어낸 Pod에 붙일 레이블 (위와 같아야 함)
+        app: guestbook
     spec:
       containers:
         - name: web
           image: ghcr.io/hwan028/guestbook:v1
           ports:
-            - containerPort: 5000 #앱이 가리키는 포트
+            - containerPort: 5000
+          envFrom:                       # ConfigMap, Secret 값을 통째로 환경 변수로
+            - configMapRef:
+                name: guestbook-config
+            - secretRef:
+                name: guestbook-secret
+          resources:
+            requests: { memory: "64Mi", cpu: "100m" }   # 최소 이만큼 필요
+            limits:   { memory: "128Mi", cpu: "500m" }  # 이 이상은 못 씀
+          livenessProbe:                 # 살아있니? 실패하면 재시작
+            httpGet: { path: /healthz, port: 5000 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:                # 손님 받을 준비 됐니? 실패하면 트래픽만 끊음
+            httpGet: { path: /readyz, port: 5000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
