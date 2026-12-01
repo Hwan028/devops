@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guestbook
+spec:
+  replicas: 3                  # 수업 기본값 2 → 3으로 바꿈
+  selector:
+    matchLabels:
+      app: guestbook           # 이 레이블이 붙은 Pod를 내가 관리한다
+  template:                    # Pod를 찍어낼 틀
+    metadata:
+      labels:
+        app: guestbook         # 찍어낸 Pod에 붙일 레이블 (위와 같아야 함)
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/hwan028/guestbook:v1
+          ports:
+            - containerPort: 5000 #앱이 가리키는 포트

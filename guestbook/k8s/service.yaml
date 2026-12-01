@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: guestbook              # 클러스터 안에서 http://guestbook 주소가 됨
+spec:
+  type: NodePort               # 클러스터 바깥에서 들어올 문을 연다
+  selector:
+    app: guestbook             # 이 레이블 붙은 Pod들에게 요청을 나눠줌
+  ports:
+    - port: 80                # Service의 문
+      targetPort: 5000        # Pod(컨테이너)의 문
+      nodePort: 30081         # 바깥 문 (기본 30080 → 30081로 바꿈)
