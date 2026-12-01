@@ -4,6 +4,6 @@ metadata:
   name: guestbook-config
 data:                                   # spec이 아니라 data
   APP_TITLE: "장채환의 방명록 (202344028)"   # 본인 이름/학번/닉네임
-  THEME_COLOR: "#2563eb"                # 따옴표 없으면 # 뒤가 주석이 됨
+  THEME_COLOR: "#14B39E"                # 따옴표 없으면 # 뒤가 주석이 됨
   REDIS_HOST: "redis"                   # 아래 Redis Service 이름 = 주소
   REDIS_PORT: "6379"                    # 값은 전부 문자열이라 숫자도 따옴표
