@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/hwan028/guestbook:v1
+          image: ghcr.io/hwan028/guestbook:4e1299f
           ports:
             - containerPort: 5000
           envFrom:                       # ConfigMap, Secret 값을 통째로 환경 변수로
